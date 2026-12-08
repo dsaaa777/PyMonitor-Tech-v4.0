@@ -15,11 +15,12 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DATA_DIR = os.environ.get(
     "DATA_DIR",
-    os.path.join(BASE_DIR, "data")
+    "/tmp/pymonitor-data"
 )
 
 DB_PATH = os.environ.get(
@@ -28,6 +29,10 @@ DB_PATH = os.environ.get(
 )
 
 os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+
+print("[PyMonitor] DATA_DIR:", DATA_DIR, flush=True)
+print("[PyMonitor] DB_PATH:", DB_PATH, flush=True)
+
 
 
 CHECK_INTERVAL = max(30, int(os.environ.get("CHECK_INTERVAL", "60")))
