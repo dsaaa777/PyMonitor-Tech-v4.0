@@ -14,11 +14,18 @@ import requests
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.environ.get("DATA_DIR", "/data")
-DB_PATH = os.environ.get("DB_PATH", os.path.join(DATA_DIR, "pymonitor.db"))
 
-os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DATA_DIR = "/tmp/pymonitor-data"
+
+DB_PATH = os.environ.get(
+    "DB_PATH",
+    os.path.join(DATA_DIR, "pymonitor.db")
+)
+
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
 
 CHECK_INTERVAL = max(30, int(os.environ.get("CHECK_INTERVAL", "60")))
 REQUEST_TIMEOUT = max(3, int(os.environ.get("REQUEST_TIMEOUT", "12")))
